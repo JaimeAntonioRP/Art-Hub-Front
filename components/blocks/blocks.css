@@ -25,7 +25,7 @@
   font-size: clamp(44px, 6.4vw, 92px); line-height: 0.98; letter-spacing: -0.02em;
   text-wrap: balance;
 }
-.hero-full h1 em { font-style: italic; color: var(--oro-300); }
+.hero-full h1 em { font-style: inherit; color: inherit; }
 .hero-full p { margin: 22px 0 0; font-size: 17px; line-height: 1.6; color: var(--piedra-100); max-width: 46ch; }
 .hero-full-caption {
   position: absolute; right: 24px; bottom: 22px; font-size: 12.5px;
@@ -89,10 +89,11 @@
   background: var(--piedra-0); color: var(--danger); font-size: 11px; font-weight: 600;
 }
 .blk-work-badge.is-sample { color: var(--text); }
-.blk-work-artist { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); }
+.blk-work-artist { font-size: 13px; font-weight: 500; color: var(--text-muted); }
 .blk-work h3 { font-size: 21px; line-height: 1.2; margin: 0; font-weight: 500; }
 .blk-work-meta { font-size: 13px; color: var(--text-muted); }
 .blk-work-price { margin-top: 4px; font-size: 15px; font-weight: 600; color: var(--text); }
+.blk-work-price.is-off { font-weight: 400; font-size: 14px; color: var(--text-muted); }
 
 /* Equipo */
 .blk-team { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
