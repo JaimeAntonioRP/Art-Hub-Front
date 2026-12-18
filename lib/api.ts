@@ -91,6 +91,9 @@ export type Artwork = {
 };
 
 /** Obra tal como aparece en el catálogo y en las listas de obras. */
+/** Categoría del artista (emergente, consagrado…), editable en el panel. */
+export type ArtistCategory = { name: string; slug: string };
+
 export type ArtworkCard = Pick<
   Artwork,
   "id" | "code" | "title" | "technique" | "year" | "price" | "currency" | "show_price"
@@ -101,6 +104,7 @@ export type ArtworkCard = Pick<
   is_sample?: boolean;
   /** Año aproximado («c. 1830»). */
   year_circa?: boolean;
+  artist_category?: ArtistCategory | null;
 };
 
 export type CatalogResponse = {
@@ -109,6 +113,7 @@ export type CatalogResponse = {
   /** Opciones de los filtros, calculadas sobre todo el catálogo publicado. */
   facets: {
     artists: { slug: string; name: string; total: number }[];
+    categories?: ArtistCategory[];
     techniques: string[];
     price: { min: number; max: number };
   };
@@ -124,6 +129,7 @@ export const CATALOG_SORTS = {
 export type CatalogFilters = {
   q?: string;
   artist?: string;
+  category?: string;
   technique?: string;
   availability?: Availability;
   price_min?: string;
@@ -156,13 +162,56 @@ export type ArtworkDetail = ArtworkCard & {
     photo_url: string | null;
     /** Solo los perfiles aprobados tienen página pública. */
     has_page: boolean;
+    category?: ArtistCategory | null;
   } | null;
+  /** Compra con opciones; null si la obra no se compra directo (sin precio, reservada, de muestra…). */
+  purchase?: PurchaseOffer | null;
   certificate: Pick<Certificate, "verification_token" | "status"> | null;
   related: ArtworkCard[];
   /** Modelo a escala para «Ver en mi pared» (§27); null si faltan la foto o las medidas. */
   ar_model_url: string | null;
   /** QR que abre la ficha en el celular. */
   ar_qr_url: string | null;
+};
+
+export type PurchaseOffer = {
+  currency: "PEN" | "USD";
+  base_price: number;
+  options: {
+    id: number;
+    name: string;
+    description: string | null;
+    /** Adicional sobre el precio de la obra, en su moneda. */
+    price: number;
+    ships_international: boolean;
+    is_default: boolean;
+    extras: { name: string; choices: { name: string; price: number }[] }[];
+  }[];
+  countries: { code: string; name: string }[];
+  home_country: string;
+  notes: { peru: string | null; international: string | null; shipping: string | null };
+};
+
+/** Pedido tal como lo ve el comprador en su página privada. */
+export type Order = {
+  code: string;
+  token: string;
+  status: "pendiente_pago" | "pago_confirmado" | "enviado" | "entregado" | "cancelado";
+  status_label: string;
+  created_at: string;
+  buyer_name: string;
+  buyer_email: string;
+  country: string;
+  country_name: string;
+  city: string | null;
+  currency: "PEN" | "USD";
+  base_price: number;
+  presentation: { id: number; name: string; price: number };
+  extras: { group: string; choice: string; price: number }[];
+  total: number;
+  artwork: ArtworkCard;
+  payment_instructions: string;
+  shipping_note: string;
 };
 
 export type CommercialRequestType = "informacion" | "intencion_compra";

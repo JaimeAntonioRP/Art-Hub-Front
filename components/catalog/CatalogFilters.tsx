@@ -15,7 +15,7 @@ export function CatalogFilters({ filters, facets }: { filters: Filters; facets: 
   const [open, setOpen] = useState(false);
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => setHydrated(true), []);
-  const activeCount = (["artist", "technique", "availability", "price_min", "price_max"] as const)
+  const activeCount = (["artist", "category", "technique", "availability", "price_min", "price_max"] as const)
     .filter((k) => filters[k]).length;
 
   function apply(form: HTMLFormElement) {
@@ -50,6 +50,10 @@ export function CatalogFilters({ filters, facets }: { filters: Filters; facets: 
       <div id="cat-more" className="cat-more">
         <Select name="artist" label="Artista" value={filters.artist} all="Todos los artistas"
           options={facets.artists.map((a) => [a.slug, `${a.name} (${a.total})`])} />
+        {facets.categories?.length ? (
+          <Select name="category" label="Categoría" value={filters.category} all="Todas"
+            options={facets.categories.map((c) => [c.slug, c.name])} />
+        ) : null}
         <Select name="technique" label="Técnica" value={filters.technique} all="Todas las técnicas"
           options={facets.techniques.map((t) => [t, t])} />
         <Select name="availability" label="Disponibilidad" value={filters.availability} all="Cualquiera"

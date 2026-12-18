@@ -18,6 +18,11 @@ export function formatArtworkPrice(
   }).format(Number(a.price));
 }
 
+/** Importe en su moneda: «S/ 280», «US$ 8,200». */
+export function formatMoney(amount: number | string, currency: string): string {
+  return new Intl.NumberFormat("es-PE", { style: "currency", currency, maximumFractionDigits: 0 }).format(Number(amount));
+}
+
 /** Año de la obra; «c. 1830» cuando la fuente solo da la década o el siglo. */
 export function formatArtworkYear(a: { year?: number | null; year_circa?: boolean }): string | null {
   if (!a.year) return null;

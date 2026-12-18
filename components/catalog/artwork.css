@@ -224,3 +224,60 @@ a.art-artist:hover { color: var(--accent-text); }
 .art-sample strong { font-size: 14.5px; color: var(--text); }
 .art-sample span { font-size: 13.5px; color: var(--text-muted); line-height: 1.5; }
 .art-source { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Compra con opciones: presentación, extras, país y datos del comprador */
+.buy { margin-top: 28px; display: flex; flex-direction: column; gap: 16px; }
+.buy-price { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+.buy-price strong { font-family: 'Cormorant Garamond', serif; font-size: 40px; font-weight: 500; line-height: 1; color: var(--text); }
+.buy-price span { font-size: 14.5px; color: var(--text-muted); }
+
+.buy-options { border: 0; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.buy-options legend { padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 600; color: var(--text); }
+.buy-option {
+  position: relative; display: flex; flex-direction: column; gap: 3px; padding: 13px 14px 13px 40px; cursor: pointer;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+  transition: border-color .15s, box-shadow .15s;
+}
+.buy-option input { position: absolute; left: 14px; top: 15px; margin: 0; width: 16px; height: 16px; accent-color: var(--azul-900); }
+.buy-option strong { font-size: 15px; font-weight: 600; color: var(--text); }
+.buy-option span { font-size: 13.5px; color: var(--text-muted); }
+.buy-option span.is-included { color: var(--success); font-weight: 500; }
+.buy-option small { font-size: 12.5px; line-height: 1.45; color: var(--text-muted); }
+.buy-option[data-checked] { border-color: var(--azul-900); box-shadow: inset 0 0 0 1px var(--azul-900); }
+.buy-option[data-disabled] { cursor: not-allowed; opacity: 0.5; }
+.buy-option:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.buy-extras { border: 1px dashed var(--border-strong); border-radius: 8px; padding: 12px 14px; }
+.buy-extras p { margin: 0 0 10px; font-size: 13.5px; color: var(--text-muted); }
+.buy-extras > div { display: flex; flex-wrap: wrap; gap: 10px 16px; }
+.buy-select { display: flex; flex-direction: column; gap: 5px; font-size: 13px; color: var(--text-muted); }
+.buy-select select {
+  font: inherit; font-size: 14.5px; color: var(--text); background: var(--surface);
+  border: 1px solid var(--border-strong); border-radius: 6px; padding: 8px 10px; min-width: 150px;
+}
+.buy-country { flex-direction: row; align-items: center; gap: 10px; font-size: 14.5px; color: var(--text); }
+.buy-country select { min-width: 210px; }
+.buy-note {
+  margin: 0; padding: 12px 14px; border-radius: 8px; font-size: 14px; line-height: 1.55;
+  background: var(--warning-bg); color: var(--text); border: 1px solid var(--ocre-300);
+}
+
+.btn-dark { background: var(--azul-900); color: var(--piedra-0); border-color: var(--azul-900); }
+.btn-dark:hover { background: var(--azul-700); border-color: var(--azul-700); }
+.btn-dark:disabled { opacity: 0.6; cursor: progress; }
+.buy-cta { justify-content: center; width: 100%; font-size: 16px; padding: 15px 24px; }
+.buy-help { margin: 0; font-size: 13px; line-height: 1.55; color: var(--text-muted); text-align: center; }
+.buy-help a, .buy-back { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+.buy-back { all: unset; cursor: pointer; color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+
+.buy-form { display: flex; flex-direction: column; gap: 16px; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 20px; }
+.buy-summary { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--rule); font-size: 14.5px; color: var(--text-muted); }
+.buy-summary strong { color: var(--text); white-space: nowrap; }
+
+.art-category { margin-left: 10px; padding: 2px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 500; background: var(--oro-100); color: var(--oro-700); vertical-align: 2px; }
+
+@media (max-width: 600px) {
+  .buy-options { grid-template-columns: 1fr; }
+  .buy-country { flex-direction: column; align-items: stretch; }
+  .buy-form .req-row { grid-template-columns: 1fr; }
+}

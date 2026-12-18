@@ -95,6 +95,12 @@
 .blk-work-price { margin-top: 4px; font-size: 15px; font-weight: 600; color: var(--text); }
 .blk-work-price.is-off { font-weight: 400; font-size: 14px; color: var(--text-muted); }
 
+/* Categoría del artista junto a su nombre (emergente, consagrado…) */
+.blk-work-category {
+  margin-left: 8px; padding: 1px 7px; border-radius: 999px; font-size: 11.5px; font-weight: 500;
+  background: var(--oro-100); color: var(--oro-700); vertical-align: 1px;
+}
+
 /* Equipo */
 .blk-team { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
 .blk-member {

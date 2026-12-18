@@ -3,7 +3,7 @@ import { API_BASE, type ArtworkDetail, type CatalogFilters, type CatalogResponse
 /** Igual que el contenido del panel: los cambios se ven en menos de un minuto. */
 const REVALIDATE_SECONDS = 60;
 
-const FILTER_KEYS = ["q", "artist", "technique", "availability", "price_min", "price_max", "sort", "page"] as const;
+const FILTER_KEYS = ["q", "artist", "category", "technique", "availability", "price_min", "price_max", "sort", "page"] as const;
 
 /** Filtros del catálogo leídos de la URL; se descartan los vacíos y los repetidos. */
 export function readFilters(searchParams: Record<string, string | string[] | undefined>): CatalogFilters {

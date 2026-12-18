@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArtworkCard } from "@/components/ArtworkCard";
 import { ArtworkGallery } from "@/components/catalog/ArtworkGallery";
+import { PurchaseBox } from "@/components/catalog/PurchaseBox";
 import { RequestForm } from "@/components/catalog/RequestForm";
 import { WallView } from "@/components/catalog/WallView";
 import { Paragraphs } from "@/components/blocks/shared";
@@ -37,6 +38,7 @@ export default async function ArtworkPage({ params, searchParams }: { params: Pa
   const canBuy = !artwork.is_sample && (artwork.availability === "disponible" || artwork.availability === "reservada");
   const sample = Boolean(artwork.is_sample); // obra de muestra de dominio público: solo se exhibe
   const artist = artwork.artist;
+  const purchase = artwork.purchase ?? null; // compra directa con opciones (obra disponible con precio)
 
   return (
     <>
@@ -56,10 +58,13 @@ export default async function ArtworkPage({ params, searchParams }: { params: Pa
               {artist?.has_page
                 ? <Link href={`/artistas/${artist.slug}`} className="art-artist">{artwork.artist_name}</Link>
                 : <span className="art-artist">{artwork.artist_name}</span>}
+              {artist?.category ? <span className="art-category">{artist.category.name}</span> : null}
               <h1>{artwork.title}</h1>
               <p className="art-sub">{[artwork.technique, formatArtworkYear(artwork)].filter(Boolean).join(", ")}</p>
 
-              {sample ? (
+              {purchase ? (
+                <PurchaseBox artworkId={artwork.id} offer={purchase} />
+              ) : sample ? (
                 <div className="art-sample">
                   <strong>Obra de muestra · dominio público</strong>
                   <span>Se exhibe como referencia: no está a la venta ni forma parte del registro de ArtHub.</span>
@@ -71,7 +76,7 @@ export default async function ArtworkPage({ params, searchParams }: { params: Pa
                 </div>
               )}
               <div className="art-ctas">
-                {!sample ? (
+                {!sample && !purchase ? (
                   <a href="#solicitud" className="btn btn-gold btn-lg">
                     {canBuy ? "Me interesa esta obra" : "Pedir información"}
                   </a>
@@ -86,7 +91,7 @@ export default async function ArtworkPage({ params, searchParams }: { params: Pa
                     poster={artwork.image_url} size={artwork.dimensions ?? null} autoOpen={openWallView} />
                 ) : null}
               </div>
-              {!sample ? <p className="art-trust">Expediente revisado por ArtHub · Sin pagos en línea: un asesor te acompaña en la compra.</p> : null}
+              {!sample && !purchase ? <p className="art-trust">Expediente revisado por ArtHub. Sin pagos en línea: un asesor te acompaña en la compra.</p> : null}
 
               <Details artwork={artwork} />
 
@@ -112,10 +117,10 @@ export default async function ArtworkPage({ params, searchParams }: { params: Pa
         <div className="wrap art-request-grid">
           <div>
             <div className="eyebrow">Solicitud</div>
-            <h2>{canBuy ? "¿Te interesa esta obra?" : "¿Quieres saber más?"}</h2>
+            <h2>{purchase ? "¿Tienes dudas sobre esta obra?" : canBuy ? "¿Te interesa esta obra?" : "¿Quieres saber más?"}</h2>
             <p>
               Déjanos tus datos y un asesor de ArtHub te escribirá para resolver tus dudas
-              {canBuy ? ", reservarla y coordinar el pago y la entrega" : ""}. No cobramos nada por consultar.
+              {canBuy && !purchase ? ", reservarla y coordinar el pago y la entrega" : ""}. No cobramos nada por consultar.
             </p>
             <div className="art-request-work">
               {artwork.image_url ? <img src={artwork.image_url} alt="" /> : null}
@@ -125,7 +130,7 @@ export default async function ArtworkPage({ params, searchParams }: { params: Pa
               </div>
             </div>
           </div>
-          <RequestForm artworkId={artwork.id} artworkTitle={artwork.title} canBuy={canBuy} />
+          <RequestForm artworkId={artwork.id} artworkTitle={artwork.title} canBuy={canBuy && !purchase} />
         </div>
       </section>
       ) : null}

@@ -17,7 +17,10 @@ export function ArtworkCard({ artwork }: { artwork: FeaturedArtwork }) {
           <span className="blk-work-badge">{AVAILABILITY_LABEL[artwork.availability]}</span>
         ) : null}
       </div>
-      <span className="blk-work-artist">{artwork.artist_name}</span>
+      <span className="blk-work-artist">
+        {artwork.artist_name}
+        {artwork.artist_category ? <span className="blk-work-category">{artwork.artist_category.name}</span> : null}
+      </span>
       <h3 className="serif">{artwork.title}</h3>
       <span className="blk-work-meta">{[artwork.technique, artwork.dimensions].filter(Boolean).join(" · ")}</span>
       <strong className={`blk-work-price${artwork.is_sample || artwork.availability !== "disponible" ? " is-off" : ""}`}>
