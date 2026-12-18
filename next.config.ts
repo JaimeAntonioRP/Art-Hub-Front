@@ -9,8 +9,8 @@ const nextConfig: NextConfig = {
       // Páginas de inversión retiradas: el plan excluye fraccionamiento y tokenización (§29.6).
       { source: "/inversionistas", destination: "/obras", permanent: false },
       { source: "/ventanas", destination: "/obras", permanent: false },
-      // La administración se hace en el panel del backend.
-      { source: "/admin/:path*", destination: `${backendUrl}/admin`, permanent: false },
+      // La administración se hace en el panel único del backend.
+      { source: "/admin/:path*", destination: `${backendUrl}/panel`, permanent: false },
       // Login único para todos los roles: vive en el backend, junto a los paneles.
       { source: "/login", destination: `${backendUrl}/ingresar`, permanent: false },
     ];

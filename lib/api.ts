@@ -279,7 +279,7 @@ export const api = {
 
 };
 
-/** Raíz del backend, donde viven los paneles de Filament (/admin y /artista). */
+/** Raíz del backend, donde vive el panel único de Filament (/panel). */
 const PANEL_BASE = API_BASE.replace(/\/api\/?$/, "");
 
 export { API_BASE, PANEL_BASE };
