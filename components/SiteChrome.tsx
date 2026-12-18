@@ -29,15 +29,21 @@ function MenuLink({ link, className, onClick }: { link: NavLink; className?: str
   );
 }
 
-function Brand({ logoSize = 44 }: { logoSize?: number }) {
+/** Logo completo de la marca (A, nombre y lema). Junto al nombre escrito se usa solo la «A». */
+const FULL_LOGO = "/logifinal.png";
+const LOGO_MARK = "/logo-marca.png";
+
+function Brand({ logoSize = 40, showTagline = false }: { logoSize?: number; showTagline?: boolean }) {
   const { brand } = useSite();
   const [imgError, setImgError] = useState(false);
+  const src = !brand.logo_url || brand.logo_url === FULL_LOGO ? LOGO_MARK : brand.logo_url;
   return (
     <Link className="brand" href="/" aria-label={brand.name}>
       {!imgError ? (
         <img
-          src={brand.logo_url || "/logifinal.png"}
+          src={src}
           alt=""
+          className="brand-mark"
           style={{ height: logoSize, width: "auto", maxWidth: logoSize * 2.6, objectFit: "contain" }}
           onError={() => setImgError(true)}
         />
@@ -46,7 +52,7 @@ function Brand({ logoSize = 44 }: { logoSize?: number }) {
       )}
       <span className="wm">
         <span className="name">{brand.name}</span>
-        {brand.tagline ? <span className="tag">{brand.tagline}</span> : null}
+        {showTagline && brand.tagline ? <span className="tag">{brand.tagline}</span> : null}
       </span>
     </Link>
   );
@@ -95,6 +101,8 @@ function HeaderContent() {
   }, [menuOpen]);
 
   const isActive = (url: string) => url !== "/" && (pathname === url || pathname.startsWith(`${url}/`));
+  // El botón destacado no repite un enlace que ya está en el menú (por ejemplo, «Colección»).
+  const cta = header_cta && !header_menu.some((n) => n.url === header_cta.url) ? header_cta : null;
 
   return (
     <>
@@ -111,9 +119,7 @@ function HeaderContent() {
             <div className="nav-aside">
               <a href="/login" className="header-login">Ingresar</a>
               <Link href="/registro?tipo=cliente" className="btn btn-outline-dark header-cta header-account">Crear cuenta</Link>
-              {header_cta ? (
-                <MenuLink link={header_cta} className="btn btn-gold header-cta" />
-              ) : null}
+              {cta ? <MenuLink link={cta} className="btn btn-gold header-cta" /> : null}
               <button
                 className={`hamburger${menuOpen ? " open" : ""}`}
                 onClick={() => setMenuOpen((v) => !v)}
@@ -130,7 +136,7 @@ function HeaderContent() {
 
       <div className={`mobile-nav${menuOpen ? " open" : ""}`} style={{ zIndex: 998 }}>
         <div className="mnav-header">
-          <Brand logoSize={36} />
+          <Brand logoSize={34} />
           <button type="button" className="mnav-close" onClick={() => setMenuOpen(false)} aria-label="Cerrar menú">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
               <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
@@ -168,7 +174,7 @@ export function SiteFooter({ site }: { site: SiteData }) {
         <div className="wrap">
           <div className="grid">
             <div>
-              <Brand logoSize={40} />
+              <Brand logoSize={44} showTagline />
               {footer.about ? <p className="about">{footer.about}</p> : null}
             </div>
             {footer.columns.map((column) => (
