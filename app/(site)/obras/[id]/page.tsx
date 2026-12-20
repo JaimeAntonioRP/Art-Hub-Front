@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArtworkCard } from "@/components/ArtworkCard";
 import { ArtworkGallery } from "@/components/catalog/ArtworkGallery";
+import { FrameProvider } from "@/components/catalog/FrameContext";
+import { FramePreview } from "@/components/catalog/FramePicker";
 import { PurchaseBox } from "@/components/catalog/PurchaseBox";
 import { RequestForm } from "@/components/catalog/RequestForm";
 import { WallView } from "@/components/catalog/WallView";
@@ -51,6 +53,10 @@ export default async function ArtworkPage({ params, searchParams }: { params: Pa
             <span aria-current="page">{artwork.title}</span>
           </nav>
 
+          <FrameProvider
+            imageUrl={(artwork.images.find((i) => i.is_primary) ?? artwork.images[0])?.url ?? null}
+            longSideCm={Math.max(Number(artwork.height_cm) || 0, Number(artwork.width_cm) || 0) || null}
+          >
           <div className="art-layout">
             <ArtworkGallery title={artwork.title} images={artwork.images} modelUrl={artwork.model_3d_url} />
 
@@ -75,6 +81,7 @@ export default async function ArtworkPage({ params, searchParams }: { params: Pa
                   <span className={`art-status is-${artwork.availability}`}>{AVAILABILITY_LABEL[artwork.availability]}</span>
                 </div>
               )}
+              {!purchase && artwork.images.length && artwork.frame_preview?.length ? <FramePreview options={artwork.frame_preview} /> : null}
               <div className="art-ctas">
                 {!sample && !purchase ? (
                   <a href="#solicitud" className="btn btn-gold btn-lg">
@@ -109,6 +116,7 @@ export default async function ArtworkPage({ params, searchParams }: { params: Pa
               ) : null}
             </div>
           </div>
+          </FrameProvider>
         </div>
       </section>
 

@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ArtworkDetail } from "@/lib/api";
+import { useFrame } from "./FrameContext";
+import { FramedImage, hasFrame } from "./FramedImage";
 import { loadModelViewer, ModelViewer } from "./modelViewer";
 
 
@@ -17,11 +19,20 @@ type Image = ArtworkDetail["images"][number];
 
 /** Galería de la ficha (§13): imagen grande, miniaturas, pantalla completa y vista 3D/AR. */
 export function ArtworkGallery({ title, images, modelUrl }: { title: string; images: Image[]; modelUrl: string | null }) {
-  const [index, setIndex] = useState(() => Math.max(0, images.findIndex((i) => i.is_primary)));
+  const primary = Math.max(0, images.findIndex((i) => i.is_primary));
+  const [index, setIndex] = useState(primary);
+  const { frame, longSideCm } = useFrame();
   const [show3d, setShow3d] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const current = images[index];
   const count = images.length;
+
+  // Al elegir un marco se vuelve a la vista principal, que es la que lo muestra.
+  useEffect(() => {
+    if (!frame) return;
+    setIndex(primary);
+    setShow3d(false);
+  }, [frame, primary]);
 
   const step = useCallback((delta: number) => setIndex((i) => (i + delta + count) % count), [count]);
 
@@ -46,7 +57,7 @@ export function ArtworkGallery({ title, images, modelUrl }: { title: string; ima
           <Model3D src={modelUrl} title={title} poster={images[0]?.url} />
         ) : current ? (
           <button type="button" className="art-stage-btn" onClick={() => dialog.current?.showModal()} aria-label="Ver en pantalla completa">
-            <img src={current.url} alt={alt(current)} />
+            <FramedImage key={current.id} src={current.url} alt={alt(current)} style={index === primary ? frame?.frame_style : null} longSideCm={longSideCm} />
             <span className="art-zoom" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>
               Ampliar
@@ -56,6 +67,12 @@ export function ArtworkGallery({ title, images, modelUrl }: { title: string; ima
           <div className="art-stage-empty">Imagen no disponible</div>
         )}
       </div>
+
+      <p className="fr-caption" aria-live="polite">
+        {frame && !show3d && index === primary && (hasFrame(frame.frame_style) || frame.frame_style === "tubo")
+          ? `${frame.name}${frame.frame_style === "tubo" ? ": la obra llega sin marco" : " · vista previa referencial"}`
+          : null}
+      </p>
 
       {count > 1 || modelUrl ? (
         <ul className="art-thumbs" aria-label="Vistas de la obra">

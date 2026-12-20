@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { API_BASE, type PurchaseOffer } from "@/lib/api";
 import { formatMoney } from "@/lib/format";
+import { FramePicker } from "./FramePicker";
 
 const CONTACT_KEY = "arthub:contacto";
 
@@ -107,25 +108,17 @@ export function PurchaseBox({ artworkId, offer }: { artworkId: number; offer: Pu
         <span>precio de la obra, sin marco</span>
       </p>
 
-      <fieldset className="buy-options">
-        <legend>¿Cómo quieres recibirla?</legend>
-        {offer.options.map((o) => {
-          const blocked = abroad && !o.ships_international;
-          const checked = o.id === optionId;
-          return (
-            <label key={o.id} className="buy-option" data-checked={checked || undefined} data-disabled={blocked || undefined}>
-              <input type="radio" name="presentation" value={o.id} checked={checked} disabled={blocked}
-                onChange={() => setOptionId(o.id)} />
-              <strong>{o.name}</strong>
-              <span className={o.price > 0 ? undefined : "is-included"}>
-                {o.price > 0 ? `+ ${money(o.price)}` : "Incluido"}
-                {!o.ships_international ? " · solo Perú" : ""}
-              </span>
-              {o.description ? <small>{o.description}</small> : null}
-            </label>
-          );
+      <FramePicker
+        options={offer.options}
+        value={optionId}
+        onChange={setOptionId}
+        hint="¿Cómo quieres recibirla? El marco de la foto es una vista previa referencial."
+        disabled={(o) => abroad && !o.ships_international}
+        price={(o) => ({
+          label: `${o.price > 0 ? `+ ${money(o.price)}` : "Incluido"}${o.ships_international ? "" : " · solo Perú"}`,
+          included: o.price <= 0,
         })}
-      </fieldset>
+      />
       {errors.option_id ? <em className="req-error" role="alert">{errors.option_id}</em> : null}
 
       {option.extras.length ? (

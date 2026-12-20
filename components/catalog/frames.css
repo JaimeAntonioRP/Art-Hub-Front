@@ -1,0 +1,90 @@
+/* Marcos de la vista previa (§ «Elegir marco»), dibujados con CSS.
+   --q: grosor del marco respecto del ancho total; --r: proporción total; --maxh: alto máximo. */
+
+.art-stage { container-type: inline-size; --maxh: 78vh; }
+.fr-none { display: contents; }
+
+.fr {
+  --w: min(100cqw, var(--maxh) * var(--r));
+  --t: calc(var(--w) * var(--q));
+  position: relative; display: block; flex: none; width: var(--w); padding: var(--t);
+  box-shadow: 0 2px 4px rgba(13,27,42,0.22), 0 20px 42px rgba(13,27,42,0.24);
+}
+.fr img.fr-img, .art-stage .art-stage-btn .fr img.fr-img {
+  display: block; width: 100%; height: auto; max-width: none; max-height: none; box-shadow: none;
+}
+
+/* Lados: --dir va del borde exterior al interior; --light imita una luz desde arriba a la izquierda. */
+.fr-side { position: absolute; display: block; }
+.fr-side.is-top, .fr-side.is-bottom { left: 0; right: 0; height: var(--t); }
+.fr-side.is-left, .fr-side.is-right { top: 0; bottom: 0; width: var(--t); }
+.fr-side.is-top { top: 0; --dir: to bottom; --light: rgba(255,255,255,0.12); clip-path: polygon(0 0, 100% 0, calc(100% - var(--t)) 100%, var(--t) 100%); }
+.fr-side.is-bottom { bottom: 0; --dir: to top; --light: rgba(0,0,0,0.2); clip-path: polygon(var(--t) 0, calc(100% - var(--t)) 0, 100% 100%, 0 100%); }
+.fr-side.is-left { left: 0; --dir: to right; --light: rgba(255,255,255,0.03); clip-path: polygon(0 0, 100% var(--t), 100% calc(100% - var(--t)), 0 100%); }
+.fr-side.is-right { right: 0; --dir: to left; --light: rgba(0,0,0,0.12); clip-path: polygon(0 var(--t), 100% 0, 100% 100%, 0 calc(100% - var(--t))); }
+
+/* Sombra del marco sobre el lienzo */
+.fr--filete::after, .fr--nogal::after, .fr--dorado::after, .fr--textil::after {
+  content: ""; position: absolute; inset: var(--t); pointer-events: none;
+  box-shadow: inset 0 calc(var(--t) * 0.1) calc(var(--t) * 0.18) rgba(0,0,0,0.42), inset calc(var(--t) * 0.06) 0 calc(var(--t) * 0.14) rgba(0,0,0,0.28);
+}
+
+.fr--nogal .fr-side {
+  background:
+    linear-gradient(var(--light), var(--light)),
+    linear-gradient(var(--dir), #3a2314 0%, #6b4528 7%, #7d5432 18%, #6a4427 24%, #80573a 33%, #714a2c 41%, #8a6040 52%, #6f482b 60%, #7b5233 72%, #5f3c22 84%, #452a17 92%, #2c1a0e 100%);
+}
+.fr--filete .fr-side {
+  background:
+    linear-gradient(var(--light), var(--light)),
+    linear-gradient(var(--dir), #2f1c11 0%, #573622 8%, #66422b 30%, #553420 48%, #4a2d1b 64%, #2f1c11 71%, #d8d0c2 72%, #fffdf7 77%, #f6f1e6 94%, #b9b0a0 100%);
+}
+.fr--flotante .fr-side {
+  background:
+    linear-gradient(var(--light), var(--light)),
+    linear-gradient(var(--dir), #14110f 0%, #3a332d 12%, #2a2521 40%, #100d0b 46%, #85796a 47%, #5d5347 68%, #2c261f 100%);
+}
+.fr--dorado .fr-side {
+  background:
+    linear-gradient(var(--light), var(--light)),
+    linear-gradient(var(--dir), #6d4a12 0%, #f0d48a 7%, #b98a2d 14%, #7a5516 19%, transparent 20%, transparent 80%, #7a5516 81%, #f7e2a4 86%, #c79a3c 91%, #5e3f0e 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23b08328'/%3E%3Cg stroke='%236b4710' stroke-width='1'%3E%3Cg fill='%23e3bf67'%3E%3Cellipse cx='20' cy='14.5' rx='3.2' ry='5'/%3E%3Cellipse cx='20' cy='25.5' rx='3.2' ry='5'/%3E%3Cellipse cx='14.5' cy='20' rx='5' ry='3.2'/%3E%3Cellipse cx='25.5' cy='20' rx='5' ry='3.2'/%3E%3C/g%3E%3Cg fill='%23cda046'%3E%3Ccircle cy='20' r='3.4'/%3E%3Ccircle cx='40' cy='20' r='3.4'/%3E%3Ccircle cx='20' r='3.4'/%3E%3Ccircle cx='20' cy='40' r='3.4'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='2.8' fill='%23f8e6ae'/%3E%3C/g%3E%3C/svg%3E") 0 0 / var(--t) var(--t) round;
+}
+.fr--textil .fr-side {
+  background:
+    linear-gradient(var(--light), var(--light)),
+    linear-gradient(var(--dir), #3b2112 0%, #6e4426 9%, #4c2c17 14%, #e0a93f 15%, #e0a93f 18%, #17524f 19%, #17524f 21%, transparent 22%, transparent 78%, #17524f 79%, #17524f 82%, #e0a93f 83%, #e0a93f 87%, #4c2c17 88%, #2f1a0d 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' shape-rendering='crispEdges'%3E%3Crect width='28' height='28' fill='%239c2b23'/%3E%3Cpath fill='%23f1c65b' d='M12 6h4v2h2v2h2v2h2v4h-2v2h-2v2h-2v2h-4v-2h-2v-2H8v-2H6v-4h2v-2h2V8h2z'/%3E%3Cpath fill='%231f6f6b' d='M12 10h4v2h2v4h-2v2h-4v-2h-2v-4h2z'/%3E%3Cpath fill='%23fff4dc' d='M13 13h2v2h-2z'/%3E%3Cpath fill='%23f3ead7' d='M0 12h2v4H0zM26 12h2v4h-2zM12 0h4v2h-4zM12 26h4v2h-4z'/%3E%3C/svg%3E") 0 0 / var(--t) var(--t) round;
+}
+
+/* Bastidor: sin marco; se ve el canto pintado a la derecha y abajo */
+.fr--bastidor { box-shadow: none; filter: drop-shadow(0 14px 18px rgba(13,27,42,0.3)); }
+.fr--bastidor .fr-side.is-top, .fr--bastidor .fr-side.is-left { display: none; }
+.fr--bastidor .fr-side { --d: calc(var(--t) * 0.8); clip-path: none; }
+.fr--bastidor .fr-side.is-right { inset: var(--t) auto var(--t) calc(100% - var(--t)); width: var(--d); transform-origin: 0 0; transform: skewY(45deg); background: linear-gradient(to right, #4d3a2c, #33261c); }
+.fr--bastidor .fr-side.is-bottom { inset: calc(100% - var(--t)) var(--t) auto var(--t); height: var(--d); transform-origin: 0 0; transform: skewX(45deg); background: linear-gradient(#3a2b20, #211710); }
+
+.fr-caption { margin: 12px 0 0; font-size: 13px; color: var(--text-muted); text-align: center; }
+
+/* Selector */
+.fr-picker .fr-hint { grid-column: 1 / -1; margin: -4px 0 4px; font-size: 13.5px; line-height: 1.5; color: var(--text-muted); }
+.fr-picker .fr-option { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 12px; align-content: start; padding: 12px; }
+.fr-picker .fr-option input { left: 16px; top: 16px; opacity: 0; }
+.fr-picker .fr-option > * { grid-column: 2; }
+.fr-picker .fr-option > .fr-swatch { grid-column: 1; grid-row: 1 / span 4; }
+.fr-swatch { position: relative; display: block; width: 56px; height: 56px; overflow: hidden; border-radius: 5px; object-fit: cover; background: #e9e2d4; }
+.fr-swatch .fr { --t: 20px; position: absolute; left: 6px; top: 6px; width: 110px; height: 110px; box-shadow: 0 3px 8px rgba(13,27,42,0.35); }
+.fr-swatch .fr--flotante { --t: 13px; }
+.fr-swatch .fr--bastidor { --t: 15px; left: -62px; top: -62px; filter: none; }
+.fr-canvas { display: block; width: 100%; height: 100%; background: linear-gradient(135deg, #c98a5a, #8d4a3a 55%, #40566b); }
+.fr-swatch.is-plain svg { width: 100%; height: 100%; fill: #cbb48c; stroke: #6f5a38; stroke-width: 1.4; }
+
+.fr-mini { display: none; }
+@media (max-width: 980px) {
+  .fr-mini {
+    container-type: inline-size; --maxh: 170px; grid-column: 1 / -1; height: 194px;
+    position: sticky; top: 64px; /* debajo del encabezado fijo */ z-index: 2; overflow: hidden; display: flex; align-items: center; justify-content: center;
+    background: var(--bg); border-bottom: 1px solid var(--rule);
+  }
+  .fr-mini .fr-none img { max-width: 100%; max-height: 170px; }
+}

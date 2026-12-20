@@ -166,6 +166,8 @@ export type ArtworkDetail = ArtworkCard & {
   } | null;
   /** Compra con opciones; null si la obra no se compra directo (sin precio, reservada, de muestra…). */
   purchase?: PurchaseOffer | null;
+  /** Acabados para probar, sin precio, cuando la obra no se compra directo. */
+  frame_preview?: FrameOption[] | null;
   certificate: Pick<Certificate, "verification_token" | "status"> | null;
   related: ArtworkCard[];
   /** Modelo a escala para «Ver en mi pared» (§27); null si faltan la foto o las medidas. */
@@ -174,19 +176,27 @@ export type ArtworkDetail = ArtworkCard & {
   ar_qr_url: string | null;
 };
 
+export type FrameStyle = "tubo" | "bastidor" | "flotante" | "filete" | "nogal" | "dorado" | "textil";
+
+/** Acabado de «Elegir marco». El estilo y la muestra faltan si la API aún no se actualizó. */
+export type FrameOption = {
+  id: number;
+  name: string;
+  description: string | null;
+  frame_style?: FrameStyle | null;
+  image_url?: string | null;
+};
+
 export type PurchaseOffer = {
   currency: "PEN" | "USD";
   base_price: number;
-  options: {
-    id: number;
-    name: string;
-    description: string | null;
+  options: (FrameOption & {
     /** Adicional sobre el precio de la obra, en su moneda. */
     price: number;
     ships_international: boolean;
     is_default: boolean;
     extras: { name: string; choices: { name: string; price: number }[] }[];
-  }[];
+  })[];
   countries: { code: string; name: string }[];
   home_country: string;
   notes: { peru: string | null; international: string | null; shipping: string | null };
