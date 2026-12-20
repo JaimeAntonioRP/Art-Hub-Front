@@ -67,6 +67,7 @@ function ResultsBar({ filters, catalog }: { filters: Filters; catalog: CatalogRe
   const chips: [keyof Filters, string][] = [];
   if (filters.q) chips.push(["q", `«${filters.q}»`]);
   if (filters.artist) chips.push(["artist", artistName ?? filters.artist]);
+  if (filters.category) chips.push(["category", catalog.facets.categories?.find((c) => c.slug === filters.category)?.name ?? filters.category]);
   if (filters.technique) chips.push(["technique", filters.technique]);
   if (filters.availability) chips.push(["availability", AVAILABILITY_LABEL[filters.availability] ?? filters.availability]);
   if (filters.price_min) chips.push(["price_min", `Desde ${filters.price_min}`]);

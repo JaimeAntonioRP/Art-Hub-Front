@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArtworkCard } from "@/components/ArtworkCard";
+import { CollectionGrid } from "@/components/collections/CollectionGrid";
 import type { Block, FeaturedArtwork } from "@/lib/content";
 import { BlockIcon, ButtonLink, Paragraphs, SectionHead } from "./shared";
 import "./blocks.css";
@@ -18,6 +19,7 @@ export function BlockRenderer({ blocks }: { blocks: Block[] }) {
           case "steps": return <Steps key={i} data={block.data} />;
           case "image_text": return <ImageText key={i} data={block.data} />;
           case "featured_artworks": return <FeaturedArtworks key={i} data={block.data} />;
+          case "collections": return <Collections key={i} data={block.data} />;
           case "team": return <Team key={i} data={block.data} />;
           case "video": return <Video key={i} data={block.data} />;
           case "faq": return <Faq key={i} data={block.data} />;
@@ -175,6 +177,18 @@ function FeaturedArtworks({ data }: { data: DataOf<"featured_artworks"> }) {
         <div className="blk-works">
           {data.artworks.map((a) => <ArtworkCard key={a.id} artwork={a} />)}
         </div>
+      </div>
+    </section>
+  );
+}
+
+function Collections({ data }: { data: DataOf<"collections"> }) {
+  if (!data.collections.length) return null;
+  return (
+    <section className="section" id="colecciones">
+      <div className="wrap">
+        <SectionHead eyebrow={data.eyebrow} title={data.title} intro={data.intro} />
+        <CollectionGrid collections={data.collections} headingLevel={3} />
       </div>
     </section>
   );

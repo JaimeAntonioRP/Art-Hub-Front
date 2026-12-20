@@ -51,7 +51,7 @@ export function CatalogFilters({ filters, facets }: { filters: Filters; facets: 
         <Select name="artist" label="Artista" value={filters.artist} all="Todos los artistas"
           options={facets.artists.map((a) => [a.slug, `${a.name} (${a.total})`])} />
         {facets.categories?.length ? (
-          <Select name="category" label="Categoría" value={filters.category} all="Todas"
+          <Select name="category" label="Colección" value={filters.category} all="Todas"
             options={facets.categories.map((c) => [c.slug, c.name])} />
         ) : null}
         <Select name="technique" label="Técnica" value={filters.technique} all="Todas las técnicas"
