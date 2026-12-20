@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { api, AVAILABILITY_LABEL, type Artist, type Artwork } from "@/lib/api";
-import { formatArtworkPrice } from "@/lib/format";
+import { formatArtworkMaterial, formatArtworkPrice } from "@/lib/format";
 
 /* ── helpers ─────────────────────────────────────────────────────────────── */
 
@@ -43,7 +43,7 @@ function ArtworkCard({ artwork }: { artwork: Artwork }) {
       <div
         style={{
           position: "relative",
-          aspectRatio: "4 / 3",
+          aspectRatio: "4 / 5",
           overflow: "hidden",
           background: "var(--arena)",
         }}
@@ -51,10 +51,12 @@ function ArtworkCard({ artwork }: { artwork: Artwork }) {
         <div
           style={{
             position: "absolute",
-            inset: 0,
-            backgroundImage: `url(${artwork.image_url}), url(/placeholder-obra.svg)`,
-            backgroundSize: "cover",
+            inset: "5%",
+            backgroundImage: `url(${artwork.image_url ?? "/placeholder-obra.svg"})`,
+            backgroundSize: "contain",
+            backgroundRepeat: "no-repeat",
             backgroundPosition: "center",
+            filter: "drop-shadow(0 6px 12px rgba(13,27,42,0.22))",
             transition: "transform .4s",
             transform: hovered ? "scale(1.04)" : "scale(1)",
           }}
@@ -118,6 +120,9 @@ function ArtworkCard({ artwork }: { artwork: Artwork }) {
         <h3 className="serif" style={{ fontSize: 16, lineHeight: 1.25, margin: 0 }}>
           {artwork.title}
         </h3>
+        {formatArtworkMaterial(artwork) ? (
+          <span style={{ fontSize: 13, color: "var(--text-muted)" }}>{formatArtworkMaterial(artwork)}</span>
+        ) : null}
         <strong
           style={{
             fontFamily: "'Cormorant Garamond', serif",

@@ -23,6 +23,13 @@ export function formatMoney(amount: number | string, currency: string): string {
   return new Intl.NumberFormat("es-PE", { style: "currency", currency, maximumFractionDigits: 0 }).format(Number(amount));
 }
 
+/** Material de la obra: «Óleo sobre lienzo». Si la técnica ya nombra el soporte, no lo repite. */
+export function formatArtworkMaterial(a: { technique?: string | null; support?: string | null }): string | null {
+  if (!a.technique || !a.support) return a.technique || a.support || null;
+  if (/\ssobre\s/i.test(a.technique)) return a.technique;
+  return `${a.technique} sobre ${a.support.charAt(0).toLowerCase()}${a.support.slice(1)}`;
+}
+
 /** Año de la obra; «c. 1830» cuando la fuente solo da la década o el siglo. */
 export function formatArtworkYear(a: { year?: number | null; year_circa?: boolean }): string | null {
   if (!a.year) return null;

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { AVAILABILITY_LABEL } from "@/lib/api";
 import type { FeaturedArtwork } from "@/lib/content";
-import { formatArtworkPrice } from "@/lib/format";
+import { formatArtworkMaterial, formatArtworkPrice } from "@/lib/format";
 import "@/components/blocks/blocks.css";
 
 /** Tarjeta de obra sin caja: la imagen manda. Se usa en la portada, el catálogo y la ficha. */
@@ -22,7 +22,7 @@ export function ArtworkCard({ artwork }: { artwork: FeaturedArtwork }) {
         {artwork.artist_category ? <span className="blk-work-category">{artwork.artist_category.name}</span> : null}
       </span>
       <h3 className="serif">{artwork.title}</h3>
-      <span className="blk-work-meta">{[artwork.technique, artwork.dimensions].filter(Boolean).join(" · ")}</span>
+      <span className="blk-work-meta">{[formatArtworkMaterial(artwork), artwork.dimensions].filter(Boolean).join(" · ")}</span>
       <strong className={`blk-work-price${artwork.is_sample || artwork.availability !== "disponible" ? " is-off" : ""}`}>
         {formatArtworkPrice(artwork)}
       </strong>

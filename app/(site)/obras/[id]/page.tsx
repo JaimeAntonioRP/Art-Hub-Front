@@ -11,7 +11,7 @@ import { WallView } from "@/components/catalog/WallView";
 import { Paragraphs } from "@/components/blocks/shared";
 import { AVAILABILITY_LABEL, type ArtworkDetail } from "@/lib/api";
 import { getArtwork } from "@/lib/catalog";
-import { formatArtworkPrice, formatArtworkYear } from "@/lib/format";
+import { formatArtworkMaterial, formatArtworkPrice, formatArtworkYear } from "@/lib/format";
 import "@/components/catalog/catalog.css";
 import "@/components/catalog/artwork.css";
 
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   if (!artwork) return {};
 
   const description = artwork.description?.slice(0, 160)
-    ?? [artwork.artist_name, artwork.technique, artwork.dimensions].filter(Boolean).join(" · ");
+    ?? [artwork.artist_name, formatArtworkMaterial(artwork), artwork.dimensions].filter(Boolean).join(" · ");
 
   return {
     title: `${artwork.title} · ${artwork.artist_name}`,
@@ -66,7 +66,7 @@ export default async function ArtworkPage({ params, searchParams }: { params: Pa
                 : <span className="art-artist">{artwork.artist_name}</span>}
               {artist?.category ? <span className="art-category">{artist.category.name}</span> : null}
               <h1>{artwork.title}</h1>
-              <p className="art-sub">{[artwork.technique, formatArtworkYear(artwork)].filter(Boolean).join(", ")}</p>
+              <p className="art-sub">{[formatArtworkMaterial(artwork), formatArtworkYear(artwork)].filter(Boolean).join(", ")}</p>
 
               {purchase ? (
                 <PurchaseBox artworkId={artwork.id} offer={purchase} />

@@ -96,7 +96,7 @@ export type ArtistCategory = { name: string; slug: string };
 
 export type ArtworkCard = Pick<
   Artwork,
-  "id" | "code" | "title" | "technique" | "year" | "price" | "currency" | "show_price"
+  "id" | "code" | "title" | "technique" | "support" | "year" | "price" | "currency" | "show_price"
   | "availability" | "model_3d_url" | "artist_name" | "image_url" | "dimensions"
 > & {
   artist_slug: string | null;
