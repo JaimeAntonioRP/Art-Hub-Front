@@ -38,12 +38,16 @@ export async function getCatalog(filters: CatalogFilters): Promise<CatalogRespon
   }
 }
 
-/** Ficha de una obra publicada; null si no existe o no está publicada. */
+/**
+ * Ficha de una obra publicada; null si no existe o no está publicada.
+ * Sin caché: ante un 404, Next conserva la última copia buena y una obra retirada
+ * seguiría abriéndose con su enlace directo.
+ */
 export async function getArtwork(id: number): Promise<ArtworkDetail | null> {
   if (!Number.isInteger(id) || id <= 0) return null;
   const res = await fetch(`${API_BASE}/artworks/${id}`, {
     headers: { Accept: "application/json" },
-    next: { revalidate: REVALIDATE_SECONDS },
+    cache: "no-store",
   });
   if (res.status === 404) return null;
   if (!res.ok) throw new Error(`API ${res.status} al cargar la obra ${id}`);
