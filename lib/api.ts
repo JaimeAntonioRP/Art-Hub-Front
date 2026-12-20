@@ -141,6 +141,8 @@ export type CatalogFilters = {
 /** Ficha pública de una obra (§13). */
 export type ArtworkDetail = ArtworkCard & {
   support: string | null;
+  /** «Retrato andino realista». */
+  style?: string | null;
   height_cm: string | null;
   width_cm: string | null;
   depth_cm: string | null;

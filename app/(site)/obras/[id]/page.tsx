@@ -181,6 +181,7 @@ function Details({ artwork }: { artwork: ArtworkDetail }) {
     ["Código", artwork.is_sample ? null : artwork.code],
     ["Técnica", artwork.technique],
     ["Soporte", artwork.support],
+    ["Estilo", artwork.style],
     ["Medidas", artwork.dimensions],
     ["Peso", artwork.weight_kg ? `${Number(artwork.weight_kg)} kg` : null],
     ["Año", formatArtworkYear(artwork)],
