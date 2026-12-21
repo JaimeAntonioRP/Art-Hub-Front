@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import { getSite } from "@/lib/content";
+import { Assistant } from "@/components/assistant/Assistant";
 
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getSite();
@@ -28,6 +29,7 @@ export default async function SiteLayout({
       <SiteHeader site={site} />
       {children}
       <SiteFooter site={site} />
+      <Assistant contact={site.contact} />
     </>
   );
 }
