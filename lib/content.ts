@@ -38,6 +38,8 @@ export type Collection = {
   theme: "claro" | "noche";
   image_url: string | null;
   total_obras: number;
+  /** Cómo se vende («Obra única, bajo pedido»). Editable en el panel; si falta, la página usa un texto por defecto. */
+  sale_label?: string | null;
 };
 
 export type Block =

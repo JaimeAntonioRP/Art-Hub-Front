@@ -105,6 +105,8 @@ export type ArtworkCard = Pick<
   /** Año aproximado («c. 1830»). */
   year_circa?: boolean;
   artist_category?: ArtistCategory | null;
+  /** Tipo de obra («Retratos», «Paisajes»…), de la lista editable en el panel. */
+  work_type?: string | null;
 };
 
 export type CatalogResponse = {
